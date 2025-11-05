@@ -27,7 +27,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: YOUR_DOCKERHUB_USERNAME/node-arbitros
+          images: angel1485/node-arbitros
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
             type=ref,event=tag
@@ -48,5 +48,5 @@ jobs:
           platforms: linux/amd64
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=registry,ref=YOUR_DOCKERHUB_USERNAME/node-arbitros:buildcache
-          cache-to: type=registry,ref=YOUR_DOCKERHUB_USERNAME/node-arbitros:buildcache,mode=max
+          cache-from: type=registry,ref=angel1485/node-arbitros:buildcache
+          cache-to: type=registry,ref=angel1485/node-arbitros:buildcache,mode=max
